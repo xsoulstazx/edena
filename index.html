@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDENA — Luxury Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A8;
+    --black: #0A0A0A;
+    --dark: #121212;
+    --dark-mid: #1A1A1A;
+    --text: #F0EDE6;
+    --text-muted: #9E9A92;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.9), transparent);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(10,10,10,0.97); padding: 18px 60px; }
+  .nav-logo {
+    font-family: var(--serif); font-size: 28px; font-weight: 300;
+    letter-spacing: 8px; color: var(--gold); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-family: var(--sans); font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--text-muted);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-btn {
+    font-family: var(--sans); font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--black);
+    background: var(--gold); border: none;
+    padding: 12px 28px; cursor: pointer; transition: background 0.3s;
+  }
+  .nav-btn:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: var(--black);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.06), transparent),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(201,169,110,0.04), transparent);
+  }
+  .hero-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute; left: 50%; top: 0;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.15), transparent);
+  }
+  .hero-ornament {
+    font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-ornament::before, .hero-ornament::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(72px, 10vw, 140px);
+    font-weight: 300; letter-spacing: 20px; line-height: 0.9;
+    text-align: center; color: var(--text);
+    position: relative; z-index: 1;
+  }
+  .hero h1 em {
+    display: block; font-style: italic;
+    color: var(--gold); font-size: 0.55em; letter-spacing: 12px;
+    margin-top: 12px;
+  }
+  .hero-tagline {
+    margin-top: 40px; font-size: 12px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--text-muted); text-align: center;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    color: var(--text-muted); font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    animation: fadeFloat 2.5s ease-in-out infinite;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes fadeFloat {
+    0%, 100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+  h2 {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(36px, 4vw, 64px);
+    line-height: 1.1; color: var(--text);
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: center;
+    background: var(--dark);
+  }
+  .about-text { max-width: 520px; }
+  .about-text p {
+    margin-top: 32px; font-size: 15px; line-height: 1.9;
+    color: var(--text-muted);
+  }
+  .about-text p + p { margin-top: 16px; }
+  .about-stat-row {
+    display: flex; gap: 48px; margin-top: 52px;
+    padding-top: 48px; border-top: 1px solid rgba(201,169,110,0.15);
+  }
+  .about-stat { }
+  .about-stat strong {
+    display: block; font-family: var(--serif); font-size: 48px;
+    font-weight: 300; color: var(--gold); line-height: 1;
+  }
+  .about-stat span {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 8px; display: block;
+  }
+  .about-visual {
+    aspect-ratio: 3/4;
+    background: var(--dark-mid);
+    position: relative; overflow: hidden;
+  }
+  .about-visual::before {
+    content: 'EDENA'; font-family: var(--serif); font-size: 120px;
+    font-weight: 300; letter-spacing: 10px; color: rgba(201,169,110,0.06);
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    white-space: nowrap;
+  }
+  .about-visual-inner {
+    position: absolute; inset: 24px;
+    border: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+  }
+  .about-visual-inner span {
+    font-family: var(--serif); font-style: italic;
+    font-size: 18px; color: var(--gold-light); opacity: 0.6;
+  }
+  .about-visual-icon {
+    width: 60px; height: 60px; border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 28px; color: var(--gold); opacity: 0.5;
+  }
+
+  /* ── ROOMS ── */
+  .rooms { background: var(--black); }
+  .rooms-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 64px;
+  }
+  .rooms-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .room-card {
+    position: relative; cursor: pointer; overflow: hidden;
+    aspect-ratio: 3/4; background: var(--dark-mid);
+    transition: transform 0.5s;
+  }
+  .room-card:first-child { grid-row: span 2; aspect-ratio: unset; }
+  .room-card:hover { transform: scale(0.98); }
+  .room-card-bg {
+    position: absolute; inset: 0;
+    background: var(--dark-mid);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .room-placeholder {
+    font-family: var(--serif); font-style: italic;
+    font-size: 14px; color: rgba(201,169,110,0.2); letter-spacing: 4px;
+    text-align: center;
+  }
+  .room-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.2) 50%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 32px;
+  }
+  .room-category {
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .room-name {
+    font-family: var(--serif); font-size: 24px; font-weight: 300;
+    color: var(--text);
+  }
+  .room-area { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+  .room-border {
+    position: absolute; inset: 16px;
+    border: 1px solid rgba(201,169,110,0);
+    transition: border-color 0.4s;
+    pointer-events: none;
+  }
+  .room-card:hover .room-border { border-color: rgba(201,169,110,0.3); }
+
+  /* ── FACILITIES ── */
+  .facilities { background: var(--dark); }
+  .facilities-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    margin-top: 64px;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+  .facility-item {
+    padding: 48px 36px;
+    border-right: 1px solid rgba(201,169,110,0.1);
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .facility-item:last-child { border-right: none; }
+  .facility-item:hover { background: rgba(201,169,110,0.04); }
+  .facility-icon {
+    width: 40px; height: 40px; margin-bottom: 28px;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 16px;
+  }
+  .facility-name {
+    font-family: var(--serif); font-size: 20px; font-weight: 300;
+    color: var(--text); margin-bottom: 12px;
+  }
+  .facility-desc { font-size: 12px; line-height: 1.8; color: var(--text-muted); }
+
+  /* ── PHILOSOPHY ── */
+  .philosophy {
+    background: var(--black);
+    text-align: center;
+    padding: 160px 60px;
+    position: relative; overflow: hidden;
+  }
+  .philosophy::before {
+    content: '"';
+    font-family: var(--serif); font-size: 400px; line-height: 1;
+    color: rgba(201,169,110,0.04);
+    position: absolute; top: -60px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .philosophy blockquote {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(24px, 3vw, 42px); font-weight: 300;
+    line-height: 1.5; color: var(--text);
+    max-width: 900px; margin: 0 auto 40px;
+    position: relative; z-index: 1;
+  }
+  .philosophy cite {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); font-style: normal;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--dark-mid);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .contact-info { }
+  .contact-info p { font-size: 14px; line-height: 1.9; color: var(--text-muted); margin-top: 28px; }
+  .contact-details { margin-top: 52px; }
+  .contact-detail-item {
+    display: flex; gap: 24px; padding: 20px 0;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+  }
+  .contact-detail-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); min-width: 100px;
+  }
+  .contact-detail-value { font-size: 13px; color: var(--text-muted); }
+  .contact-form { padding-top: 20px; }
+  .form-group { margin-bottom: 24px; }
+  .form-group label {
+    display: block; font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,169,110,0.15);
+    color: var(--text); font-family: var(--sans); font-size: 13px;
+    padding: 14px 16px; outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: rgba(201,169,110,0.5);
+  }
+  .form-group select option { background: var(--dark); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-btn {
+    width: 100%; background: var(--gold); color: var(--black);
+    font-family: var(--sans); font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; border: none;
+    padding: 18px; cursor: pointer; transition: background 0.3s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(201,169,110,0.1);
+  }
+  .footer-logo {
+    font-family: var(--serif); font-size: 32px; font-weight: 300;
+    letter-spacing: 10px; color: var(--gold);
+  }
+  .footer-copy { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .about { grid-template-columns: 1fr; gap: 48px; }
+    .about-visual { aspect-ratio: 4/3; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .room-card:first-child { grid-row: span 1; aspect-ratio: 3/4; }
+    .facilities-grid { grid-template-columns: 1fr 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .rooms-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">EDENA</a>
+  <ul class="nav-links">
+    <li><a href="#about">호텔 소개</a></li>
+    <li><a href="#rooms">객실</a></li>
+    <li><a href="#facilities">시설</a></li>
+    <li><a href="#contact">예약 문의</a></li>
+  </ul>
+  <button class="nav-btn">예약하기</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-ornament">Luxury Hotel</div>
+  <h1>EDENA<em>에데나</em></h1>
+  <p class="hero-tagline">일상을 초월한 완전한 휴식의 공간</p>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text reveal">
+    <div class="section-label">호텔 소개</div>
+    <h2>완벽함 속에서<br>피어나는 <em>여유</em></h2>
+    <p>Edena는 단순한 숙박을 넘어, 삶의 가장 빛나는 순간을 담아내는 공간으로 설계되었습니다. 럭셔리의 본질을 재정의하는 섬세한 서비스와 아름다운 공간이 하나로 어우러집니다.</p>
+    <p>세계적인 수준의 다이닝, 웰니스, 그리고 문화 경험을 통해 방문객 한 분 한 분만을 위한 특별한 순간을 만들어갑니다.</p>
+    <div class="about-stat-row">
+      <div class="about-stat">
+        <strong>200+</strong>
+        <span>럭셔리 객실</span>
+      </div>
+      <div class="about-stat">
+        <strong>5</strong>
+        <span>다이닝 벤뉴</span>
+      </div>
+      <div class="about-stat">
+        <strong>1</strong>
+        <span>시그니처 스파</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual reveal">
+    <div class="about-visual-inner">
+      <div class="about-visual-icon">✦</div>
+      <span>Since 2025</span>
+      <span style="font-size:13px; letter-spacing:6px; margin-top:4px;">EDENA HOTEL</span>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+  <div class="rooms-header reveal">
+    <div>
+      <div class="section-label">객실 & 스위트</div>
+      <h2>당신만을 위한<br><em>특별한 공간</em></h2>
+    </div>
+    <a href="#contact" style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); text-decoration:none; padding-bottom:4px; border-bottom:1px solid var(--gold);">모든 객실 보기 →</a>
+  </div>
+  <div class="rooms-grid reveal">
+    <div class="room-card">
+      <div class="room-card-bg"><div class="room-placeholder">Premier Suite</div></div>
+      <div class="room-overlay">
+        <div class="room-category">시그니처</div>
+        <div class="room-name">프리미어 스위트</div>
+        <div class="room-area">180 m²  ·  시티 파노라마 뷰</div>
+      </div>
+      <div class="room-border"></div>
+    </div>
+    <div class="room-card">
+      <div class="room-card-bg"><div class="room-placeholder">Deluxe Room</div></div>
+      <div class="room-overlay">
+        <div class="room-category">디럭스</div>
+        <div class="room-name">디럭스 킹룸</div>
+        <div class="room-area">65 m²  ·  가든 뷰</div>
+      </div>
+      <div class="room-border"></div>
+    </div>
+    <div class="room-card">
+      <div class="room-card-bg"><div class="room-placeholder">Grand Suite</div></div>
+      <div class="room-overlay">
+        <div class="room-category">그랜드</div>
+        <div class="room-name">그랜드 스위트</div>
+        <div class="room-area">280 m²  ·  전용 테라스</div>
+      </div>
+      <div class="room-border"></div>
+    </div>
+    <div class="room-card">
+      <div class="room-card-bg"><div class="room-placeholder">Executive Club</div></div>
+      <div class="room-overlay">
+        <div class="room-category">이그제큐티브</div>
+        <div class="room-name">클럽 라운지 룸</div>
+        <div class="room-area">90 m²  ·  클럽 라운지 이용</div>
+      </div>
+      <div class="room-border"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="facilities" id="facilities">
+  <div class="reveal">
+    <div class="section-label">부대시설</div>
+    <h2>경계 없는<br><em>럭셔리 경험</em></h2>
+  </div>
+  <div class="facilities-grid reveal">
+    <div class="facility-item">
+      <div class="facility-icon">♨</div>
+      <div class="facility-name">Private Spa</div>
+      <div class="facility-desc">프라이빗 웰니스 공간. 테라피, 사우나, 수(水) 치유 프로그램을 통한 완전한 회복.</div>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">◈</div>
+      <div class="facility-name">Rooftop Pool</div>
+      <div class="facility-desc">연중 운영 루프탑 야외 수영장. 국내 최초 인피니티 뷰를 자랑합니다.</div>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">⬡</div>
+      <div class="facility-name">Fine Dining</div>
+      <div class="facility-desc">미슐랭 수준의 다이닝 경험. 시즌 재료로 완성되는 5개의 레스토랑.</div>
+    </div>
+    <div class="facility-item">
+      <div class="facility-icon">◯</div>
+      <div class="facility-name">Living Room</div>
+      <div class="facility-desc">프리미엄 라운지. 큐레이티드 라이브러리, 바, 그리고 고요한 휴식 공간.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <blockquote class="reveal">
+    "최고의 럭셔리는 화려함이 아닌,<br>
+    당신이 가장 중요한 사람임을 느끼게 하는 것입니다."
+  </blockquote>
+  <cite>— Edena Hotel, Our Philosophy</cite>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info reveal">
+    <div class="section-label">문의 & 예약</div>
+    <h2>특별한 여정의<br><em>시작</em></h2>
+    <p>예약 및 문의사항은 아래 연락처 또는 문의 폼을 통해 주시면 전담 컨시어지가 신속하게 안내드립니다.</p>
+    <div class="contact-details">
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">전화</span>
+        <span class="contact-detail-value">02 - 0000 - 0000</span>
+      </div>
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">이메일</span>
+        <span class="contact-detail-value">concierge@edenahotel.com</span>
+      </div>
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">위치</span>
+        <span class="contact-detail-value">서울특별시 (오픈 예정)</span>
+      </div>
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">운영시간</span>
+        <span class="contact-detail-value">24시간 컨시어지 서비스</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form reveal">
+    <div class="form-row">
+      <div class="form-group">
+        <label>성함</label>
+        <input type="text" placeholder="홍길동">
+      </div>
+      <div class="form-group">
+        <label>연락처</label>
+        <input type="tel" placeholder="010 - 0000 - 0000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>이메일</label>
+      <input type="email" placeholder="example@email.com">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>체크인</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>체크아웃</label>
+        <input type="date">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>객실 유형</label>
+      <select>
+        <option value="">선택해주세요</option>
+        <option>디럭스 킹룸</option>
+        <option>이그제큐티브 클럽 룸</option>
+        <option>프리미어 스위트</option>
+        <option>그랜드 스위트</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>특별 요청사항</label>
+      <textarea placeholder="특별한 요청사항이 있으시면 알려주세요."></textarea>
+    </div>
+    <button class="submit-btn">예약 문의하기</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">EDENA</div>
+  <div class="footer-links">
+    <a href="#">개인정보처리방침</a>
+    <a href="#">이용약관</a>
+    <a href="#">사이트맵</a>
+    <a href="#">채용안내</a>
+  </div>
+  <div class="footer-copy">© 2025 Edena Hotel. All rights reserved.</div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
